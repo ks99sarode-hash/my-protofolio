@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | Front-End Developer</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    </style>
+</head>
+<body>
+
+    <!-- 1. NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">MyPortfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION -->
+    <header class="hero text-white text-center py-5">
+        <div class="container my-5">
+            <h1 class="display-4 fw-bold">Hi, I'm a Front-End Developer</h1>
+            <p class="lead">MSc Computer Science Graduate | Building Responsive Web Experiences</p>
+            <a href="#projects" class="btn btn-light btn-lg mt-3 shadow">View My Work</a>
+        </div>
+    </header>
+
+    <!-- 3. ABOUT & SKILLS SECTION -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="fw-bold mb-4">About Me</h2>
+                    <p>I hold an <strong>MSc in Computer Science</strong> and specialize in turning web designs into interactive, high-performance web pages. I look forward to working on remote, flexible projects while writing clean, maintainable front-end code.</p>
+                </div>
+                <div id="skills" class="col-md-6">
+                    <h4 class="fw-bold mb-3">Technical Skills</h4>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge bg-primary fs-6 p-2">HTML5</span>
+                        <span class="badge bg-secondary fs-6 p-2">CSS3</span>
+                        <span class="badge bg-success fs-6 p-2">Bootstrap 5</span>
+                        <span class="badge bg-warning text-dark fs-6 p-2">JavaScript</span>
+                        <span class="badge bg-info text-dark fs-6 p-2">Python</span>
+                        <span class="badge bg-dark fs-6 p-2">RDBMS / SQL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PROJECTS SECTION -->
+    <section id="projects" class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">My Projects</h2>
+            <div class="row g-4">
+                <!-- Project 1 -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">E-Commerce UI</h5>
+                            <p class="card-text text-muted">A fully responsive product catalog landing page optimized for mobile devices.</p>
+                            <span class="badge bg-light text-dark border">Bootstrap 5</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Interactive Dashboard</h5>
+                            <p class="card-text text-muted">An admin interface featuring dynamic elements like a functional dark-mode toggle.</p>
+                            <span class="badge bg-light text-dark border">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Database Web App</h5>
+                            <p class="card-text text-muted">A full-stack student record display pulling data from an RDBMS back-end.</p>
+                            <span class="badge bg-light text-dark border">Python & SQL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CONTACT SECTION -->
+    <section id="contact" class="py-5 bg-dark text-white">
+        <div class="container" style="max-width: 600px;">
+            <h2 class="text-center fw-bold mb-4">Contact Me</h2>
+            <form id="contactForm">
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" class="form-control" id="userName" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Message</label>
+                    <textarea class="form-control" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Send Message</button>
+            </form>
+            <div id="formFeedback" class="mt-3 alert alert-success d-none"></div>
+        </div>
+    </section>
+
+    <!-- Bootstrap 5 Bundle JS CDN -->
+    <script src="https://jsdelivr.net"></script>
+
+    <!-- 6. JAVASCRIPT FOR FORM HANDLING -->
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Stop page reload
+            const name = document.getElementById('userName').value;
+            const feedback = document.getElementById('formFeedback');
+            
+            // Show dynamic success feedback
+            feedback.textContent = Thank you, ${name}! Your test message was sent successfully.;
+            feedback.classList.remove('d-none');
+            
+            this.reset(); // Clear form fields
+        });
+    </script>
+</body>
+</html>
